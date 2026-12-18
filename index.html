@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html data-page-node-id="MVudTATeJgfWubwu1nfG5M" lang="zh-CN">
+<head data-page-node-id="V8d9DsRr3KCnMaj9b05aUb">
+<script data-page-node-id="nycyhbsGju41PeYBLQjoFQ" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="FKhEsc0PPnMZwm3EfdpWLE" charset="UTF-8">
+<meta data-page-node-id="2BvN4Tsp569oUNahTUsxrk" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="njuCjXOKKK5nqsxcJwlBIr" data-pnid-children="iXNXyjaDxaUZh3KHkv13GQ">CAELIX — 许友炜 | KEVER · 高性能户外主服装设计师</title>
+<meta data-page-node-id="Sk4yIK2wPziz1GPuPpMxlK" content="许友炜 | KEVER · 高性能户外主服装设计师。简历与作品集，滑雪 / 冲锋衣 / 机能运动 / 功能时装。" name="description">
+<link data-page-node-id="8HXKVkpft0G8Lhpj7wftNi" href="https://fonts.googleapis.com" rel="preconnect">
+<link data-page-node-id="kjxbp06qsjIApWl3vOzYTZ" crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link data-page-node-id="Ai1Cs115lyTz0K4rpNJd4B" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style data-page-node-id="9oyZDj7bfLnOODUKl8LNLw" data-pnid-children="c3QjYcbU99URi2AQyorEXB">
+/* ============================================================
+   设计系统 —— 参考 caesix：象牙白 / 黑 / 荧光绿 + 柔和辅助色
+   ============================================================ */
+:root{
+  --paper:#f4f2ea;      /* 象牙白 */
+  --paper-2:#ece9df;
+  --ink:#0d0d0d;        /* 黑 */
+  --green:#8bd400;      /* 荧光绿 —— 品牌强调 */
+  --lilac:#a9a3cc;      /* 淡紫 */
+  --sage:#bcc6a4;       /* 鼠尾草 */
+  --blush:#e2c9c2;      /* 淡粉 */
+  --sand:#d9c88f;       /* 卡其 */
+  --navy:#1a1a38;       /* 藏青 */
+  --muted:#8a8982;
+  --line:rgba(13,13,13,.16);
+  --line-l:rgba(255,255,255,.22);
+  --font-display:'Archivo','Noto Sans SC',sans-serif;
+  --font-body:'Inter','Noto Sans SC',sans-serif;
+  --font-mono:'DM Mono',monospace;
+  --font-cn:'Noto Sans SC',sans-serif;
+  --pad:clamp(20px,4.5vw,72px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+::selection{background:var(--green);color:var(--ink)}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--green);z-index:99999;transition:width .08s linear}
+.mono{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+/* ---------- 顶部三段式标签带（参考图元素） ---------- */
+.topbar{position:absolute;top:0;left:0;width:100%;z-index:60;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line-l);color:#fff}
+.topbar>div{display:flex;align-items:center;gap:9px;padding:8px var(--pad);font-size:11px;font-family:var(--font-body)}
+.topbar>div:nth-child(2){justify-content:flex-start;border-left:1px solid var(--line-l);border-right:1px solid var(--line-l)}
+.topbar>div:nth-child(3){justify-content:flex-start}
+.topbar .sq{width:6px;height:6px;background:var(--green);flex:none}
+.topbar .tag-label,footer .tag-label{display:flex;flex-direction:column;align-items:flex-start;line-height:1.4;text-align:left}
+
+/* ---------- 导航 ---------- */
+nav{position:fixed;top:0;left:0;width:100%;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:52px var(--pad) 16px;color:#fff;transition:background .3s,padding .3s,color .3s}
+nav.solid{background:rgba(244,242,234,.94);backdrop-filter:blur(14px);color:var(--ink);padding:14px var(--pad);border-bottom:1px solid var(--line)}
+nav .logo{font-family:var(--font-display);font-weight:900;font-size:26px;letter-spacing:-.04em;line-height:1}
+nav .logo i{color:var(--green);font-style:normal}
+nav .links{display:flex;gap:30px}
+nav .links a{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;position:relative;padding:4px 0}
+nav .links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--green);transition:width .3s}
+nav .links a:hover::after{width:100%}
+nav .meta{display:flex;gap:16px;align-items:center}
+@media(max-width:900px){nav .links,nav .meta{display:none}nav{padding-top:22px}}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#111;color:#fff;overflow:hidden;padding:120px var(--pad) 60px;text-align:center}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{filter:grayscale(.35) brightness(.68)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.15) 45%,rgba(0,0,0,.7))}
+.hero-word{position:relative;z-index:2;font-family:var(--font-display);font-weight:900;font-size:clamp(76px,20vw,320px);letter-spacing:-.055em;line-height:.82;text-transform:lowercase;color:#fff}
+.hero-word .g{color:var(--green)}
+.hero-word2{position:relative;z-index:2;font-family:var(--font-cn);font-weight:700;font-size:clamp(15px,2.4vw,28px);letter-spacing:.5em;margin-top:22px;color:#fff}
+.hero-slogan{position:relative;z-index:2;font-family:var(--font-mono);font-size:clamp(11px,1.4vw,14px);letter-spacing:.28em;text-transform:uppercase;margin-top:16px;color:#d8d8d3}
+.hero-side{position:absolute;z-index:2;left:var(--pad);bottom:40px;text-align:left;font-family:var(--font-cn);font-size:13px;line-height:1.7;color:#e6e6e1}
+.hero-side b{color:var(--green)}
+.hero-side2{position:absolute;z-index:2;right:var(--pad);bottom:40px;text-align:right}
+.scroll-cue{position:absolute;z-index:3;bottom:36px;left:50%;transform:translateX(-50%);color:#bbb;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--font-mono);font-size:9px;letter-spacing:.2em}
+.scroll-cue span{width:1px;height:34px;background:var(--green);animation:grow 1.8s infinite}
+@keyframes grow{50%{transform:scaleY(.35)}}
+
+/* ---------- 通用 SECTION ---------- */
+.sec{padding:clamp(80px,11vw,160px) var(--pad)}
+.sec-tag{display:flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.sec-tag .n{color:var(--green);font-weight:600}
+.sec-title{font-family:var(--font-display);font-weight:900;font-size:clamp(46px,9vw,130px);line-height:.84;letter-spacing:-.04em;text-transform:uppercase}
+.sec-title span{color:var(--green)}
+.sec-sub{font-family:var(--font-cn);font-size:clamp(15px,1.6vw,19px);font-weight:500;color:#55544f;margin-top:20px;max-width:620px;line-height:1.7}
+.divider{height:1px;background:var(--line);margin-top:clamp(40px,6vw,80px)}
+
+/* ---------- 品牌色卡展示（参考 Brand Color） ---------- */
+.palette{padding:0 var(--pad) clamp(60px,8vw,110px)}
+.palette-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}
+.palette-head h4{font-family:var(--font-display);font-weight:800;font-size:clamp(26px,4vw,46px);letter-spacing:-.03em}
+.palette-head span{font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:.12em}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.sw{height:clamp(120px,18vw,210px);padding:14px;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;line-height:1.6}
+.sw .name{font-size:11px;font-weight:600}
+.sw .code{opacity:.75}
+.sw.s1{background:#f4f2ea;color:#0d0d0d}.sw.s2{background:#8bd400;color:#0d0d0d}
+.sw.s3{background:#a9a3cc;color:#0d0d0d}.sw.s4{background:#9bb8d0;color:#0d0d0d}
+.sw.s5{background:#bcc6a4;color:#0d0d0d}.sw.s6{background:#0d0d0d;color:#f4f2ea}
+@media(max-width:760px){.swatches{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- 简历 ---------- */
+.resume-top{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,90px);align-items:start}
+.resume-portrait{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--paper-2)}
+.resume-portrait img{filter:grayscale(.3)}
+.resume-portrait .cap{position:absolute;left:0;bottom:0;background:var(--green);color:var(--ink);font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;padding:10px 14px}
+.resume-intro h3{font-family:var(--font-cn);font-weight:900;font-size:clamp(24px,3.4vw,44px);line-height:1.3;letter-spacing:-.01em}
+.resume-intro h3 em{font-style:normal;background:linear-gradient(transparent 62%,var(--green) 62%)}
+.resume-intro p{font-size:clamp(14px,1.5vw,16px);line-height:1.85;color:#4c4b47;margin-top:24px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:34px}
+.fact{background:var(--paper);padding:18px}
+.fact b{font-family:var(--font-display);font-weight:800;font-size:clamp(30px,4vw,50px);line-height:1;display:block}
+.fact b em{font-style:normal;color:var(--green)}
+.fact span{font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;color:var(--muted)}
+@media(max-width:860px){.resume-top{grid-template-columns:1fr}}
+
+.cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);margin-top:clamp(56px,8vw,110px)}
+.cv-col h5{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:26px;display:flex;justify-content:space-between}
+.cv-col h5 span{color:var(--green)}
+.cv-item{position:relative;padding:0 0 26px 22px;border-left:1px solid var(--line)}
+.cv-item:last-child{border-left-color:transparent;padding-bottom:0}
+.cv-item::before{content:"";position:absolute;left:-5px;top:5px;width:9px;height:9px;background:var(--green);border-radius:50%}
+.cv-item .date{font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:.08em}
+.cv-item .role{font-family:var(--font-cn);font-weight:700;font-size:clamp(17px,2vw,22px);margin:7px 0 4px}
+.cv-item .org{font-family:var(--font-display);font-weight:600;font-size:14px;letter-spacing:.04em;color:var(--ink);margin-bottom:8px}
+.cv-item p{font-size:13px;line-height:1.7;color:#5a5955}
+.edu-honors{margin-top:16px}
+.edu-honor{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.edu-honor time{font-family:var(--font-mono);font-size:10px;line-height:1.5;color:var(--muted);white-space:nowrap}
+.edu-honor .meta{font-size:11px;line-height:1.5;color:var(--muted)}
+.edu-honor .title{margin-top:3px;font-family:var(--font-cn);font-size:13px;line-height:1.55;font-weight:600}
+.edu-honor .result{font-weight:400;color:#5a5955}
+@media(max-width:760px){.cv-grid{grid-template-columns:1fr}}
+
+.skills-awards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);margin-top:clamp(50px,7vw,90px)}
+.skill{margin-bottom:18px}
+.skill .row{display:flex;justify-content:space-between;font-family:var(--font-cn);font-size:13px;font-weight:700;margin-bottom:7px}
+.skill .row span:last-child{font-family:var(--font-mono);font-size:10px;color:var(--muted);font-weight:400}
+.skill .track{height:4px;background:var(--paper-2);position:relative;overflow:hidden}
+.skill .fill{position:absolute;left:0;top:0;height:100%;background:var(--ink);width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.skill:nth-child(even) .fill{background:var(--green)}
+.award{display:flex;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.award .y{font-family:var(--font-display);font-weight:800;font-size:21px;color:var(--green);min-width:50px;line-height:1}
+.award .t{font-family:var(--font-cn);font-size:13px;line-height:1.45;font-weight:500}
+.award .t small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+@media(max-width:860px){.skills-awards{grid-template-columns:1fr}}
+
+/* ---------- 作品集 ---------- */
+.works{background:var(--paper-2)}
+.works .works-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(36px,5vw,64px)}
+.works .works-head .mono{color:var(--muted);text-align:right;line-height:1.6}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
+.work{background:var(--paper);display:flex;flex-direction:column;opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.work.in{opacity:1;transform:none}
+.work:hover{box-shadow:0 18px 44px rgba(13,13,13,.14)}
+.work-cover{position:relative;aspect-ratio:4/5;overflow:hidden;background:#222;cursor:pointer}
+.work-cover img{filter:grayscale(.28);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+.work:hover .work-cover img{transform:scale(1.06);filter:none}
+.work-cover .idx{position:absolute;top:12px;left:12px;background:var(--paper);color:var(--ink);font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;padding:6px 9px;z-index:2}
+.work-cover .open{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:2;color:#fff;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;opacity:0;transform:translateY(8px);transition:.3s}
+.work:hover .work-cover .open{opacity:1;transform:none}
+.work-cover .open .b{background:var(--green);color:var(--ink);padding:7px 11px}
+.work-body{padding:16px 18px 20px;display:flex;flex-direction:column;flex:1}
+.work-body .cat{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:var(--green);text-transform:uppercase}
+.work-body h4{font-family:var(--font-cn);font-weight:900;font-size:clamp(17px,1.9vw,22px);margin:8px 0 3px}
+.work-body .en{font-family:var(--font-display);font-weight:600;font-size:14px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+.work-body .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:16px}
+.work-body .foot .n{font-family:var(--font-mono);font-size:10px;color:var(--muted)}
+.work-body .foot a{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.work-body .foot a:hover{color:var(--green);border-color:var(--green)}
+@media(max-width:980px){.work-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.work-grid{grid-template-columns:1fr}}
+
+/* ---------- Lookbook 拼贴网格（参考图） ---------- */
+.collage{padding:0 var(--pad) clamp(70px,10vw,130px)}
+.collage-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(90px,13vw,180px);gap:clamp(8px,1.2vw,16px)}
+.collage-grid figure{overflow:hidden;position:relative}
+.collage-grid figure img{filter:grayscale(.2);transition:transform .7s,filter .5s}
+.collage-grid figure:hover img{transform:scale(1.06);filter:none}
+.cg1{grid-column:span 2;grid-row:span 2}
+.cg2{grid-column:span 1;grid-row:span 1}
+.cg3{grid-column:span 2;grid-row:span 2}
+.cg4{grid-column:span 1;grid-row:span 2}
+.cg5{grid-column:span 1;grid-row:span 1}
+.cg6{grid-column:span 2;grid-row:span 1}
+.cg7{grid-column:span 1;grid-row:span 1}
+.collage-grid figure figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--font-mono);font-size:9px;color:#fff;background:rgba(13,13,13,.65);padding:4px 7px;letter-spacing:.08em}
+@media(max-width:760px){.collage-grid{grid-template-columns:repeat(2,1fr)}.collage-grid figure{grid-column:span 1!important;grid-row:span 1!important}}
+
+/* ---------- 大字标语带 ---------- */
+.band{background:var(--ink);color:var(--paper);padding:clamp(60px,9vw,130px) var(--pad);text-align:center}
+.band h3{font-family:var(--font-display);font-weight:900;font-size:clamp(34px,7vw,100px);letter-spacing:-.04em;line-height:.9;text-transform:uppercase}
+.band h3 .g{color:var(--green)}
+.band p{font-family:var(--font-display);font-size:clamp(11px,1.35vw,15px);font-weight:500;color:#bbb;margin-top:18px;letter-spacing:.16em;line-height:1.8;text-transform:uppercase}
+
+/* ---------- 联系 ---------- */
+.contact{padding:clamp(80px,12vw,160px) var(--pad);text-align:center}
+.contact .mono{color:var(--muted)}
+.contact h3{font-family:var(--font-display);font-weight:900;font-size:clamp(56px,15vw,220px);letter-spacing:-.055em;line-height:.82;text-transform:lowercase;margin:24px 0}
+.contact h3 span{color:var(--green)}
+.contact .mail{display:inline-block;font-family:var(--font-cn);font-weight:700;font-size:clamp(16px,2.4vw,26px);border-bottom:2px solid var(--ink);padding-bottom:6px;margin-top:10px}
+.contact .mail:hover{color:var(--green);border-color:var(--green)}
+.socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.socials a{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;border:1px solid var(--ink);padding:11px 18px;text-transform:uppercase;transition:.25s}
+.socials a:hover{background:var(--green);border-color:var(--green)}
+
+/* ---------- 页脚：重复三段标签 ---------- */
+footer{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);font-size:11px;font-family:var(--font-body)}
+footer>div{padding:18px var(--pad);display:flex;align-items:center;gap:9px}
+footer>div:nth-child(2){justify-content:flex-start;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+footer>div:nth-child(3){justify-content:flex-start}
+footer .sq{width:6px;height:6px;background:var(--green);flex:none}
+footer .copy{grid-column:1/-1;justify-content:center;border-top:1px solid var(--line);color:var(--muted);font-family:var(--font-mono);font-size:10px}
+
+/* ============================================================
+   全屏浏览器 —— 15 张子图横向滚动（PPT 模式）
+   ============================================================ */
+.viewer{position:fixed;inset:0;z-index:100000;background:var(--ink);color:#fff;display:none;flex-direction:column}
+.viewer.open{display:flex}
+.v-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px var(--pad);border-bottom:1px solid var(--line-l)}
+.v-title{font-family:var(--font-cn);font-weight:900;font-size:clamp(17px,2.2vw,24px)}
+.v-title small{display:block;font-family:var(--font-display);font-weight:600;font-size:13px;letter-spacing:.06em;color:var(--green);margin-top:2px;text-transform:uppercase}
+.v-right{display:flex;align-items:center;gap:20px}
+.v-count{font-family:var(--font-mono);font-size:12px;color:#9a9a95;letter-spacing:.1em}
+.v-count b{color:var(--green);font-size:20px}
+.v-close{background:none;border:1px solid var(--line-l);color:#fff;width:40px;height:40px;font-size:19px;cursor:pointer;transition:.2s;line-height:1}
+.v-close:hover{background:var(--green);color:var(--ink);border-color:var(--green)}
+.v-stage{flex:1;position:relative;overflow:hidden}
+.v-track{display:flex;height:100%;width:max-content;will-change:transform}
+.v-slide{flex:none;position:relative;width:94vw;height:100%;display:flex;align-items:center;justify-content:center;padding:clamp(14px,2.5vw,36px) 3vw;opacity:.32;transition:opacity .5s}
+.v-slide.active{opacity:1}
+.v-slide img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 18px 60px rgba(0,0,0,.5)}
+.v-slide .no{position:absolute;left:3vw;bottom:clamp(14px,2.5vw,36px);font-family:var(--font-display);font-weight:900;font-size:11vw;line-height:.8;color:rgba(255,255,255,.06);pointer-events:none}
+.v-slide .cap{position:absolute;right:3vw;bottom:clamp(18px,2.5vw,38px);font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:#9a9a95}
+.v-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:52px;height:52px;border:1px solid var(--line-l);background:rgba(13,13,13,.72);color:#fff;font-size:26px;cursor:pointer;transition:.2s;backdrop-filter:blur(6px)}
+.v-arrow:hover{background:var(--green);color:var(--ink);border-color:var(--green)}
+.v-prev{left:var(--pad)}.v-next{right:var(--pad)}
+.v-bottom{flex:none;border-top:1px solid var(--line-l);padding:12px var(--pad) 14px}
+.v-thumbs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:5px}
+.v-thumbs::-webkit-scrollbar{display:none}
+.v-thumbs figure{flex:none;width:74px;height:50px;overflow:hidden;opacity:.4;cursor:pointer;border:2px solid transparent;transition:.25s;background:#222}
+.v-thumbs figure.active{opacity:1;border-color:var(--green)}
+.v-thumbs img{pointer-events:none;filter:grayscale(.4)}
+.v-hint{margin-top:7px;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:#6f6f6a}
+body.viewing{overflow:hidden}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.work{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body data-page-node-id="0AweVLCeSc6BryNU7lOciZ">
+
+<div data-page-node-id="TST27ot1nTunjqzGFkEUMT" id="progress"></div>
+
+<!--pnid:neJyxN0KoTYKzmobYGlIHj--><!-- 顶部三段式标签带 -->
+<div data-page-node-id="pAieXLFy9GwVlsbzUB6oFf" class="topbar">
+  <div data-page-node-id="51UdEWvWGtYgHC5DckMDji"><span data-page-node-id="YTyLvY9EEKVXlZOn3iHglZ" class="sq"></span><span class="tag-label"><!--pnid:4GHWEnRpsqTDkkJdFrar8X-->(Stylish Commute)<span>时尚通勤</span></span></div>
+  <div data-page-node-id="dbqiX92v8swFUZU6pw2BOh"><span data-page-node-id="Y80Z8xCO8daZWLwK96vQg1" class="sq"></span><span class="tag-label"><!--pnid:ULYlvoHg4LIAmA6Xs9ItkK-->(Lightweight Outdoor)<span>轻量户外</span></span></div>
+  <div data-page-node-id="q0M9cMkjowCNdJTOc5x7oi"><span data-page-node-id="zTCHcflmJRytNteCf5myti" class="sq"></span><span class="tag-label"><!--pnid:l0HoY3DV2cEnF2z5ny1a6F-->(Professional Cold Protection)<span>专业御寒</span></span></div>
+</div>
+
+<!--pnid:BYqg2Do18QiRpIElWBVKOM--><!-- 导航 -->
+<nav data-page-node-id="0RAURenf02A1tMaozhpiyK" id="nav">
+  <a data-page-node-id="FEUf5oDNgDWUaUVkurSNY8" class="logo" href="#resume"><!--pnid:J5y1C1cAkiGPSquguAkA8y-->resume<i data-page-node-id="E3Z29Xoio5niuSMkkr930u"><!--pnid:4MaaMKWyY04ksiuK0E7RoK-->.</i></a>
+  <div data-page-node-id="URkpQSCr0o7F2iC5K5wrZ8" class="links">
+    <a data-page-node-id="6bEaQgqVC7Raw2kAuWKveG" href="#about"><!--pnid:d1sV68fqXSO5fu9gEzMXYJ-->理念</a>
+    <a data-page-node-id="S5Dop2D29xqKM3XvSv4AGX" href="#resume"><!--pnid:F1Nnl6QwrCPJ4QbSJlZaLV-->简历</a>
+    <a data-page-node-id="NbgcUn5JB0IxUjldKWn8ZW" href="#works"><!--pnid:InD8UVgjQhm050jEUOjTnE-->作品集</a>
+    <a data-page-node-id="YekfWqPNLErpPlLXDPr9RG" href="#collage"><!--pnid:DIVnTL6XOcLfcrwMlpXXoG-->视觉</a>
+    <a data-page-node-id="ueGQZ9wvYdhgFl5BPqJqSj" href="#contact"><!--pnid:W7XD1gVwPmULzFsaPDbxWx-->联系</a>
+  </div>
+  <div data-page-node-id="zwckKscbaoWqIdmMf3YSvb" class="meta"><span data-page-node-id="jsvPi2RLLEXkyN8yQJfUGo" class="mono"><!--pnid:WWoJNhVfHWpJgvDfBAPdbP-->上海 · CN</span><span data-page-node-id="TKF52U4VwQeM2aKxfTgECm" class="mono" id="clock"><!--pnid:4g0viej9WIqzlCBWSVEbKE-->00:00</span></div>
+</nav>
+
+<!--pnid:QhHdfWWgUNtvIxDI21YSW3--><!-- HERO -->
+<header data-page-node-id="d5ahUlZ4gaNZ0aZTwauvRE" class="hero" id="top">
+  <div data-page-node-id="gLNqYg2YVZHNrZPuI9QfAr" class="hero-bg"><img data-page-node-id="vwLTSn0MoiPmtNWTtEMv7z" alt="冰川雪山风景" onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=85'" src="./人物图片1.jpg"></div>
+  <div data-page-node-id="4JQLvLWU4e9Ztal8IYHHcG" class="hero-word"><!--pnid:T8GtlhVPNplpPTw1lsDUum-->caeli<span data-page-node-id="TW8QQT5EpYcMxu6JgKerag" class="g"><!--pnid:7uuGv0WFGn1eIosdeZjefW-->x</span></div>
+  <div data-page-node-id="H9CoC5pipxpHljofeSjCoz" class="hero-word2"><!--pnid:71MrSDpdXuTEm61ozAmfYr-->让设计成为一种生活的语言</div>
+  <div data-page-node-id="i2FSc07Axk7TZFHc1Uotg6" class="hero-slogan"><!--pnid:8KRVLo8E7tRLknk8xD9VAD-->LET DESIGN BE A LANGUAGE FOR LIFE</div>
+  <div data-page-node-id="zKtNcrgJGx4V8Mk4K4dq6I" class="hero-side"><!--pnid:x1qd7PADa9bVLS7khfJGA8-->许友炜 | KEVER<br data-page-node-id="QaZy7VALjVlK5vlhR5XtsR"><b data-page-node-id="KnnkHKJWxLByAJj9poyz7r"><!--pnid:3PLPsL1eDelYr2Y11BLIgH-->高性能户外主服装设计师</b><br data-page-node-id="7QD4Ce2dqwCVy2HSwVyHUR"><!--pnid:MHSGzhFgemXTIMRNDCYpzB-->Dual-terrain Fashion Designer</div>
+  <div data-page-node-id="DeGQSSHclxY0tZsJVBtETw" class="hero-side2"><span data-page-node-id="TVPsj7PMMO0elIwQo7kmgX" class="mono"><!--pnid:ziSD0kiPG0LY77svqFztyh-->SCROLL TO EXPLORE ↓</span></div>
+  <div data-page-node-id="ifeH3lZ00LtbIAhd4rcjWY" class="scroll-cue"><!--pnid:cuuKvx9dOxlUGII2ePPOFS-->SCROLL<span data-page-node-id="Fsia78nPu76CKw97Sd0Ik6"></span></div>
+</header>
+
+<!--pnid:mmtbEp0gzTQgOwpCOeb4yf--><!-- 理念 -->
+<section data-page-node-id="X2QqJCrSSilqMdquyFcT0x" class="sec" id="about">
+  <div data-page-node-id="gsKhgRNWHwhNNceZ3ZceI1" class="sec-tag reveal"><span data-page-node-id="OjuTwFSaYyZtLWAQcUmytk" class="n"><!--pnid:TKabpMwlYzJopGiUmHZZTs-->01</span><!--pnid:cKRkKeNFYBKLOM1oAzsccv--> — PHILOSOPHY / 设计理念</div>
+  <h2 data-page-node-id="EiYDfJRuavJpGfIYmdazcs" class="sec-title reveal"><!--pnid:rusZqTmiterb59lGLJSjkD-->FEEL THE<br data-page-node-id="bMny9QSWDme8TLfwPmEcO5"><span data-page-node-id="rTL65wgVVuolDbzz4Y7Ybi"><!--pnid:47xvpRpBzSYEdHQJroBH5W-->PULSE</span><!--pnid:7iTBTal9BaEcwjCX8CUMyV--> OF NATURE</h2>
+  <p data-page-node-id="tomIwSOVfsuDK76IO6OFI1" class="sec-sub reveal"><!--pnid:5AvqCyah6ptPz0SJxC1yEb-->以自然为尺度，以功能为语言。穿梭在都市通勤、轻户外与专业御寒的设计赛道，融合时装廓形、防护科技与保暖工艺。服装兼顾时尚、轻量与可靠防护，无论城市、山野或是风雪，自在随行。</p>
+  <div data-page-node-id="C1222Qqp8eNRgbtpUhIBbS" class="divider"></div>
+</section>
+
+<!--pnid:nipUNKsbGZ2IOk99VbN9xx--><!-- 品牌色卡（参考 Brand Color 展示） -->
+<div data-page-node-id="WF33ZBRImmVuiwEsd0Mtl9" class="palette">
+  <div data-page-node-id="YQwwowERHWwdpSuNVIP3MN" class="palette-head reveal"><h4 data-page-node-id="CoHsuEgWvD6mG9YwgJgsOs"><!--pnid:QHaFlLQqpmA5w15JiaU2wU-->Brand Color</h4><span data-page-node-id="59RLGlemlKcxCRxQX1MXSN"><!--pnid:tHd2T1ysSL9IdofkpbK8GH-->CMYK / RGB / HEX · VISUAL SYSTEM</span></div>
+  <div data-page-node-id="LNUUFA5MSgW5baSLKp7GQp" class="swatches reveal">
+    <div data-page-node-id="ydd4xAewm2aRDiJTVf9EV5" class="sw s1"><span data-page-node-id="EIDKLVwBeSwaPwPDwwubdX" class="name"><!--pnid:LtkuT8IBbD9prX55U14HL5-->Ivory</span><span data-page-node-id="n4T7Bgj05vt9atTamFo1QG" class="code"><!--pnid:0kEa0FDDgPgdotrLAUQsX2-->F4F2EA<br data-page-node-id="eaoCXlroCqweW2wNFv62QD"><!--pnid:PuTJN2QHQmFf0ufFP2VXYS-->244·242·234</span></div>
+    <div data-page-node-id="KjPLlWWlVKir6b5AYiYXlk" class="sw s2"><span data-page-node-id="2GKCtksmx0iF1Hn30Btjvi" class="name"><!--pnid:ZhFBiSvNRPAC4WJx7nBSxc-->Volt Green</span><span data-page-node-id="PY45KcHl3Q4H4WrCb8HTY3" class="code"><!--pnid:yvdTULgBvWj6214xM2OVQI-->8BD400<br data-page-node-id="tuNzv1lr4hfbxyJvuyEcWq"><!--pnid:dc2ttobR5VTgzQdUHytpYd-->139·212·0</span></div>
+    <div data-page-node-id="q1UxYVkUWE63dHeyhHieaY" class="sw s3"><span data-page-node-id="KDoDKJ8G6uXWZ4zMTcbpZV" class="name"><!--pnid:OsHGobI4aXOA1egpqD0wez-->Lilac</span><span data-page-node-id="qU71Ffqu9gSVTNy3UxI6YV" class="code"><!--pnid:Orznzt4pylepsm623t3UYM-->A9A3CC<br data-page-node-id="GDqf5UnAVuSy2fgKBXpJHe"><!--pnid:2yuiDHw7J9kA9MkT1OJ2Qz-->169·163·204</span></div>
+    <div data-page-node-id="PxRoMSDWCojSs6yfbdH2yB" class="sw s4"><span data-page-node-id="f9lWqAaiuP8uylMded2aVQ" class="name"><!--pnid:LrRUoMw6bWaqX0aAyDWBKn-->Soft Sky Blue</span><span data-page-node-id="oUMczab7kSuWNJMpJOeQih" class="code"><!--pnid:YwbBnyZNLJ0xAlaB7hwpWF-->9BB8D0<br data-page-node-id="M1dlxssriUf5H2WSNsqUwB"><!--pnid:vMebhEDLpcSYLXc1j2a2Tb-->155·184·208</span></div>
+    <div data-page-node-id="jpp44RwrMYf0UPa2RAqeGK" class="sw s5"><span data-page-node-id="1LUijAwXCBKlKegtH8l4cH" class="name"><!--pnid:MXuqt73pCIkBnbfio6X09P-->Sage</span><span data-page-node-id="uQaHVVSHY0pzqWeX3rLHhh" class="code"><!--pnid:vwP8BmBM6G5MGyNUinNYga-->BCC6A4<br data-page-node-id="5YKTs5iI8KXij4gFvaPhks"><!--pnid:A6tFVSP9vb1PIneWetYPqp-->188·198·164</span></div>
+    <div data-page-node-id="sFjoyMd3Y6rXvAnxvo5WyD" class="sw s6"><span data-page-node-id="pCRCBh887u1ffbTlYt8qTd" class="name"><!--pnid:r3pOnVim4CHX9NJ1IWiMmP-->Ink</span><span data-page-node-id="Z7LJxKrX3WOmYYqOv35E4w" class="code"><!--pnid:j8UB9O7kx7FqK5EaBxrWWJ-->0D0D0D<br data-page-node-id="20LQNt1l0fqJUotbZDj7ZQ"><!--pnid:LzqcWkhbBAW7d4HGNXv0Bk-->013·013·013</span></div>
+  </div>
+</div>
+
+<!--pnid:DZUcQHpWU8FHohUGtyzsKx--><!-- 简历 -->
+<section data-page-node-id="6QOYktUsBfbOYEbcU3eXZf" class="sec" id="resume" style="padding-top:0">
+  <div data-page-node-id="IV8DJPJYakPuZEhvCACKeG" class="sec-tag reveal"><span data-page-node-id="r7Wgwn2tZUs0PiTomuBvoc" class="n"><!--pnid:ZRJ6Q7VZQBxHDVWJOibZei-->02</span><!--pnid:mP1wo8Rdf4C7Kp539nIrPy--> — RESUME / 简历</div>
+  <h2 data-page-node-id="RYCGbAgz38TxamZTuW1SNo" class="sec-title reveal"><!--pnid:eucsITq8VqNT21kONFRgDg-->THE<br data-page-node-id="dwh6PIz9ZD5DtniJtXgbb9"><span data-page-node-id="80YrXu7R4Td7YAGcbwSqfH"><!--pnid:wSOs9gb0vAU05RwB1OJzSA-->MAKER</span></h2>
+  <div data-page-node-id="Yd2cPk7nkEyt7SS617joUy" class="resume-top" style="margin-top:56px">
+    <div data-page-node-id="aazJlXuPZgo8AAII8mXOAA" class="resume-portrait reveal">
+      <img data-page-node-id="fMG0Tq0hdOmCPcgNWSZxpN" alt="户外形象图" onerror="this.src='https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=85'" src="./微信图片_20261218112402_30_6.jpg">
+      <span data-page-node-id="bSRq93KQSBUkaViaArC6P4" class="cap"><!--pnid:9QtWEAsDbbNmUhp4ezF6M2-->KEVER · DESIGNER / 2026</span>
+    </div>
+    <div data-page-node-id="b9JDuHj3gIsXYbGQtMenAS" class="resume-intro reveal">
+      <h3 data-page-node-id="1P3RhShbVLohCxdZGDeVXy"><!--pnid:rD2w6ggHC4CvwLU1xZdSeN-->你好，我是KEVER<br data-page-node-id="TzJncqZP3T7mJy9MgypdjH"><!--pnid:FrORb6Q0rGdWsPzsrdvG7Z-->用设计，让每一次<em data-page-node-id="qcIeunwWxPdzkjK7ekACJ0"><!--pnid:nPkqK7WjsnrbDFqGw2ffnp-->出发</em><!--pnid:pasEvDxG7T7kdQs1p9Js9f-->都更自由。</h3>
+      <p data-page-node-id="OOsDJrQ3aVh5rBOzX4JlX5"><!--pnid:LpUgVFXkmDZ7tEvOPCKJOP-->我是一名深耕时尚功能户外服饰的高级主设计师，十年专注，五年带队。保暖与防晒，是我并行的两条产品主线：在波司登，深度参与商旅户外及极寒、泡芙系列的落地；在蕉下，从防晒服出发，延展出多品类爆品矩阵。功能是底线，时尚是记忆点。从雪线之上到城市通勤，我始终在意衣服与人、与环境的真实关系。</p>
+      <div data-page-node-id="OgW2PQjsTYs5xDJ2L1JtMR" class="facts">
+        <div data-page-node-id="GgJpamE3uW0JkdCwnxDKhe" class="fact"><b data-page-node-id="IAE3LMDE2qVrqXhpTFRHPd" data-count="30" data-suffix="+"><!--pnid:ANtofed3OvsXFDokObVyfy-->0</b><span data-page-node-id="yhBBLSMHWO0u3p6qmo293d"><!--pnid:ygiWihSVr8pvAxJEnGgl5U-->设计系列 / SERIES</span></div>
+        <div data-page-node-id="WwJUFGEZeqAl5UufgMG6QN" class="fact"><b data-page-node-id="Cye0KDdyD4hwbcjMYDfFH5" data-count="5"><!--pnid:wIXRkR9WLfzRagQRbfeGFK-->0</b><span data-page-node-id="Xi1Asm25VZOrdmxmLYGhCv"><!--pnid:SlIQ7eYzp1K86t02ozuYBw-->任职品牌 / BRANDS WORKED FOR</span></div>
+        <div data-page-node-id="4ykTe6eKm93VlLhAlpig5R" class="fact"><b data-page-node-id="aFTzNsNFy8Mlth4qePr2Vz" data-count="16"><!--pnid:HBkmgAGF9KLo7aBDrPxstD-->0</b><span data-page-node-id="tZCrpq5IZz6o1DVffTfqPs"><!--pnid:hCRiokmzfYc7zQjJePApcC-->从业年限 / YEARS</span></div>
+        <div data-page-node-id="AKxQx9YVoicQwunadTso2R" class="fact"><b data-page-node-id="5IBXI20FgGsniZM3MuWUHv"><em data-page-node-id="meZvDPl3Jkhagsn9ZdozZq"><!--pnid:dpMHCfHcS132Jgyz5luXGJ-->5005</em></b><span data-page-node-id="cGkGHFyKk98xrfmgC7SuzY"><!--pnid:hTKEUKPe3EU3m3AlVmtJUm-->测试海拔 / M</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div data-page-node-id="wQcq2EggHysuuDQxlYYvkI" class="cv-grid">
+    <div data-page-node-id="1AOILbz6YVzSMsNBdVzscL" class="cv-col reveal">
+      <h5 data-page-node-id="IF1XrNpKtfI5zz0LAMW2kv"><!--pnid:55x4qApzk90hGXXhSxrlIl-->EXPERIENCE <span data-page-node-id="I5aHG1ZVUMfvrWMlC7IduA"><!--pnid:KhqVUm7UfFAEhWwHUHfOa0-->工作经历</span></h5>
+      <div data-page-node-id="Gl2ED9Pf3Bhl2OLRt9keNm" class="cv-item"><div data-page-node-id="zznvVdnFOson9yT07JANTH" class="date"><!--pnid:AWn1E431VJKPYc7HNNUrgc-->2023.12-2026.09</div><div data-page-node-id="d25VQWbevWFwntAUcu7jhG" class="role"><!--pnid:QnEuichfWsfXOFIqG61tJz-->新盘高级主服装设计师（P5）</div><div data-page-node-id="UoxhzCG6MhsImjfCIruRN4" class="org"><!--pnid:XYIhiBtWAhdk19w3Kwgjqg-->BOSIDENG · 波司登羽绒服装有限公司</div><p data-page-node-id="O5WqxKbMUnQQVK6ki3wqp7"><!--pnid:jsxNR4Qr0mbPUwDpbuGvN2-->负责波司登商旅户外与城市户外功能系列的设计开发，主导高端商务男装从面料甄选、版型研发到成品落地的全链路，并参与极寒、泡芙系列的色彩与细节创新，协同跨部门完成概念到上市的高质量交付，年产出 5+ 系列。</p></div>
+      <div data-page-node-id="Ua9MIEgXgaRnAg4mAbLWfb" class="cv-item"><div data-page-node-id="fQiRgsY5CgOnsCBrXXqhqa" class="date"><!--pnid:NviMbNopy4tcObVeTn1Puy-->2022.08-2023.08</div><div data-page-node-id="HAp3pLlMfFVJsslRCYdHxV" class="role"><!--pnid:eVFkQyAyczGzBZLtB3dEIx-->高级设计经理 - 产品设计专家（T5）</div><div data-page-node-id="vhCZ3ILe6fLAz7G8BYaVAD" class="org"><!--pnid:i7t6g5Fw1hyEmO5SEp6JSy-->BENEUNDER · 深圳减字科技有限公司</div><p data-page-node-id="4zBgTB6O22NcArj2DqFVCx"><!--pnid:WYLUfj8fgPuELoMeYNuirc-->以“轻量化户外 + 防晒心智”重构男士防晒、T 恤、裤装三大中类：雾宇防晒服销量 16W+、占品类销售额 60%、登顶天猫男装防晒服热销榜，皓行 T 恤、阔屿裤装各占对应中类 50%、90%；任期内男装份额由 5% 提至 12%。</p></div>
+      <div data-page-node-id="vOQJaqybuoEhdShOxvMeVi" class="cv-item"><div data-page-node-id="N9kMNOgJSU4rINusvFMfAO" class="date"><!--pnid:FZ9M3ZmYJamqYwOzyTurUm-->2015.01-2022.06</div><div data-page-node-id="i5F4YOumwK6IzJHTsj6QJq" class="role"><!--pnid:LmPZN45t8WYBVlIiXI8x1j-->设计经理 - 广州工作室负责人</div><div data-page-node-id="8VPTZmdfV5a8vrP1NBin6C" class="org"><!--pnid:0Mm2jxkqE0LwDmhozZJrjc-->GXG · 宁波中哲慕尚电子商务有限公司</div><p data-page-node-id="azJqG1hk3qlHtEl3EsaooF"><!--pnid:TwY3uSo2DEhbONf4oRDlex-->主导 GXG X-lab 系列线开发，联动蓝精灵、史努比、黑荔枝等 IP 及 “青年羽绒制造局” 波段，带动毛利率同比增长 14%、羽绒销售额增长 30%、售罄率超 80%；并输出全年主题企划、推动爆款率提升 25%，孵化国潮品牌 continice。</p></div>
+    </div>
+    <div data-page-node-id="teIqGP63xQG7NjMKvB7puZ" class="cv-col reveal">
+      <h5 data-page-node-id="7suNHAwY6CP59qE84Z43JX"><!--pnid:C6WWF9lJvFZ9x03rWTJzCr-->EDUCATION <span data-page-node-id="AmReWMjCqQYi2eXNVQXjt7"><!--pnid:P8Zuo0AAgZzGW8oYekg0Jd-->教育背景</span></h5>
+      <div data-page-node-id="pBVLcbsi2nDnZ3fsDHvJpV" class="cv-item"><div data-page-node-id="lN8BELk8OVivGCwzAIryoN" class="date"><!--pnid:gYYj0VIXmRGRtLrW9DRrBh-->2006 - 2010</div><div data-page-node-id="wTXctnKbKHd49kN4Xrp6TJ" class="role"><!--pnid:f2OZtpBMGBWGdzOYch3LJS-->服装艺术设计方向 · 学士</div><div data-page-node-id="PXFnLAFTuGBmyWauZOWje0" class="org"><!--pnid:1Nzj29V4XwiFt8lxHkyvqR-->西安工程大学 · 福州服装学院</div><p data-page-node-id="xSS6BnjJxUfVpELqbuGH0n"><!--pnid:Phi22vCs8XHmEKMGk4OAjX-->内容方向：主攻时装设计与成衣产品研发。毕业作品获年度优秀设计并入选院系设计师展。</p><div class="edu-honors" aria-label="在校荣誉"><div class="edu-honor"><time datetime="2009-01-01">2009</time><div><div class="meta">2008-2009学年 · 西安工程大学 · 福州服装学院</div><div class="title">评为“优秀团员”称号</div></div></div><div class="edu-honor"><time datetime="2009-01-01">2009</time><div><div class="meta">2008-2009学年 · 西安工程大学 · 福州服装学院</div><div class="title">三等奖学金 <span class="result">· 成绩：第五名</span></div></div></div><div class="edu-honor"><time datetime="2008-01-01">2008</time><div><div class="meta">2007-2008学年 · 西安工程大学 · 福州服装学院</div><div class="title">三等奖学金 <span class="result">· 成绩：第六名</span></div></div></div></div></div>
+    </div>
+  </div>
+
+  <div data-page-node-id="QM65EGvbESnKpUkE4hAQ41" class="skills-awards">
+    <div data-page-node-id="Eu9baIVWjDvzMr8DDPS0AF" class="reveal">
+      <div data-page-node-id="YU9sf6rTEuOc30NNpsgHMh" class="skill"><div data-page-node-id="60yFB520rPJKr4TX9tSXVj" class="row"><span data-page-node-id="uK1rJBRXuwxaT5cEV0Ts2s"><!--pnid:gRpK1gMvV0Awfi9r08zvJU-->设计力</span><span data-page-node-id="1u82PPDyjXlt2f3yKAqpro"><!--pnid:ZxOtHKNuUY7ePnPkCZ6FqV-->86%</span></div><div data-page-node-id="vqLLQL3wM8GqjVloToIwtG" class="track"><div data-page-node-id="H5DxD0dWouHLoab73IL9oz" class="fill" data-w="86"></div></div></div>
+      <div data-page-node-id="atmYn51dau9LzFDoNL5TCU" class="skill"><div data-page-node-id="ikIIUCfCAwHWvOdKHOTbYv" class="row"><span data-page-node-id="C9VpUTvk8E5SFLzmfruyWt"><!--pnid:rVmp1oAM7BBioOKzB53K5J-->商业转化</span><span data-page-node-id="rEUKMvtlt494QR3V4h4OCN"><!--pnid:410sa0mHQFPef9inEc2UYY-->84%</span></div><div data-page-node-id="yf7M6InSNR8qbnMaTouOKa" class="track"><div data-page-node-id="R5mS6GT1S9rLbAjdcgJzLZ" class="fill" data-w="84"></div></div></div>
+      <div data-page-node-id="BzJj3FYBoWLX7kUaxbWCBO" class="skill"><div data-page-node-id="sQ3tuqiRxjUwGEiGFgizWe" class="row"><span data-page-node-id="mUMwuWyInf2Z2wncsb2uD5"><!--pnid:ahXVz3kFovJPFbSzX7XlN0-->企划与洞察</span><span data-page-node-id="ocF3FfeYL6RgiMKscWTbAX"><!--pnid:fLmUmXwK0JOGJBiXHbiTXC-->79%</span></div><div data-page-node-id="o16iojnydm1b0RVyI5PEvp" class="track"><div data-page-node-id="uK9CnPqgj3Y7ArL5d8tTGj" class="fill" data-w="79"></div></div></div>
+      <div data-page-node-id="4PO7DtaQ4Tsbh1XFF9AZvT" class="skill"><div data-page-node-id="m5wgOEjMeLe6kXNgxXr7UD" class="row"><span data-page-node-id="s4yrQQ33tkuO1V3Je1b9mS"><!--pnid:DmtxDVxbS62e8PeYvWlvx0-->落地与效率</span><span data-page-node-id="vD14uyg7EVuTCoOtXDqo8f"><!--pnid:wxs9gRJ7jCzGCE4lOjaJgn-->88%</span></div><div data-page-node-id="3r1LsjIgLjOJqOy3mG0edn" class="track"><div data-page-node-id="bVfqoMq8n1AapfJoK1Dem0" class="fill" data-w="88"></div></div></div>
+      <div data-page-node-id="RSKDJU0KF4lgmcsiRcVPlU" class="skill"><div data-page-node-id="UfX919NrlF2lC0WDUdKZhZ" class="row"><span data-page-node-id="h7d6yo0xlfhX3qpLS3ujTs"><!--pnid:xArhgdZ1uN3WrC6YIsLKaw-->体系影响力</span><span data-page-node-id="WoGmUcCt12qye8r0SqhriB"><!--pnid:69yic7x2hLlUcmPnJNg0DI-->76%</span></div><div data-page-node-id="b87vkKCddOa4NReqcoEBPV" class="track"><div data-page-node-id="YL8EAIki3kLXH4jIAPyjVF" class="fill" data-w="76"></div></div></div>
+    </div>
+    <div data-page-node-id="4JS0fxrWmROD2wYUI9whi1" class="reveal">
+      <div data-page-node-id="gIJJnlfe9zuDwjBqlULqoc" class="award"><div data-page-node-id="ZHolozYwhXr7VBTeUwBVXy" class="y"><!--pnid:v4dOzczPI39LtkxaJ5HU3R-->2011</div><div data-page-node-id="qDbeXL9qYw8Ft1YPwM6ZUv" class="t"><!--pnid:9z3pqUkhro9rSMalexz8bS-->“优秀员工”称号<small data-page-node-id="kPVQIgvfnIjiJVxlYIcjoC"><!--pnid:bpRGoE03P4vwzu1vc7hl73-->旗牌王（中国）纺织服装有限公司</small></div></div>
+      <div data-page-node-id="M99lLKPv71ra4rKWMJFBrN" class="award"><div data-page-node-id="wvwGV79qpcoJwLvYo7XvtO" class="y"><!--pnid:adkAKioT3sYHPOjoxLgQln-->2009</div><div data-page-node-id="hLM3FyM6tB7Grr5tVoOlmQ" class="t"><!--pnid:pI4B6IT9Hu7O9w83OBepDv-->中国海宁经编设计大赛 · 优秀奖<small data-page-node-id="n6RXNoiJsDAB0nG0Ho4K3i"><!--pnid:uRvLKFTQbKxlDjkoliwWIk-->休闲运动组</small></div></div>
+    </div>
+  </div>
+  <div data-page-node-id="7UrUr41CX2GpralJYCzAXT" class="divider"></div>
+</section>
+
+<!--pnid:B31EJfreZj1ESRVbAzRpSe--><!-- 作品集（15 个，JS 渲染） -->
+<section data-page-node-id="xZWoff2eQXr0mdRDxSU95h" class="sec works" id="works" style="padding-top:clamp(80px,11vw,160px)">
+  <div data-page-node-id="HtEiAfvOxynEMr1GOd1159" class="sec-tag reveal"><span data-page-node-id="6fzBvC3PQx9LZcgDWfv6cr" class="n"><!--pnid:cK9YnIzi5cpR954B1yoHHQ-->03</span><!--pnid:DbQnCVWIdQgdqzsr2HPzhz--> — PORTFOLIO / 作品集</div>
+  <div data-page-node-id="UrOZHTGRYyaTQyfjHLFfpw" class="works-head reveal">
+    <h2 data-page-node-id="kR28oiv9pR8ocPgGi1wnTo" class="sec-title"><!--pnid:64ZzKKuuP1mruznEUGg4Ef-->SELECTED<br data-page-node-id="orwcP7d1nSfG9yc29MrNfP"><span data-page-node-id="WJPfWe5GCTtsTnLin80jhf"><!--pnid:PgJ0fP9lnzmKj3XG9PYRUq-->WORKS</span></h2>
+    <div data-page-node-id="J5ud0dK6UkgkciCnmbyQQa" class="mono"><!--pnid:HBcb0AvoAQ5OsWmPdIlLW0-->15 COLLECTIONS · 2022—2026<br data-page-node-id="fgzKMMHIm5WSKtBr1hberX"><!--pnid:XfNIvo5p5UveMhESM5xTBu-->点击主图查看 15 张系列大图 →</div>
+  </div>
+  <div data-page-node-id="4m2CUHMuH51mJtceiW3aNG" class="work-grid" id="workGrid"></div>
+</section>
+
+<!--pnid:Zl3fNlT88tXWYkDtLy7JuF--><!-- Lookbook 拼贴 -->
+<section data-page-node-id="oXPAzgHzoWhDcHAmpko3NG" class="collage" id="collage">
+  <div data-page-node-id="ykn3CMULDHVC9T6vsQYrIN" class="sec-tag reveal"><span data-page-node-id="ko70dI0cIcPRXrngoEL9yo" class="n"><!--pnid:pfu8kMTtx06OL2adRrCOzs-->04</span><!--pnid:wXoiU08gNOBYBqnL5Fetld--> — VISUAL / 视觉</div>
+  <div data-page-node-id="is2ZbG6QrYeoQqAjTKw6r5" class="collage-grid reveal">
+    <figure data-page-node-id="3tCSa0YHyQQv1yA73PchIl" class="cg1"><img data-page-node-id="kgsJotExETgJJPr6kP2Ake" alt src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=700&q=80"><figcaption data-page-node-id="RBDsDlVwJFP0gBZj96bWVT"><!--pnid:VuOv7I2wULXUbCfSkeGFuL-->SKI / 滑雪系列</figcaption></figure>
+    <figure data-page-node-id="x7Y4o6wghB97V41HSlacLD" class="cg2"><img data-page-node-id="GWVaLbYMUPbtx0hbv4OkZM" alt src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=400&q=80"></figure>
+    <figure data-page-node-id="Yptar6ywfnN5cHlCV1OvFs" class="cg3"><img data-page-node-id="7266D2a6k5lbf0KaWdDLgS" alt src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=700&q=80"><figcaption data-page-node-id="2XJ4ICqNoVFWERDE9zF9SN"><!--pnid:NAD2fxlMpb6O1UP0KIrTIc-->TREK / 徒步系列</figcaption></figure>
+    <figure data-page-node-id="OQA1SfWrza5boLP4oHRLpg" class="cg4"><img data-page-node-id="9LCU4Usg4io5uihbbUm3eo" alt src="https://images.unsplash.com/photo-1502904550040-7534597429ae?auto=format&fit=crop&w=400&q=80"></figure>
+    <figure data-page-node-id="8LfrgRgcc2cga7hPLWsO5d" class="cg5"><img data-page-node-id="Jt0vqQvHfF07I6dxAufT9I" alt src="https://images.unsplash.com/photo-1483721310020-03333e577078?auto=format&fit=crop&w=400&q=80"></figure>
+    <figure data-page-node-id="t4g60J2khVRDijxKFKgrl9" class="cg6"><img data-page-node-id="MUUbFIDKQuu5NwAsksfxWn" alt src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=700&q=80"><figcaption data-page-node-id="Hcy7bxVhLMxvkmzbPwcDpL"><!--pnid:oATI1DPhUqHcD0b7ToYg3X-->TRAIN / 机能训练</figcaption></figure>
+    <figure data-page-node-id="RsjCdHPPVxJ0JpPPi4Le0T" class="cg7"><img data-page-node-id="YaQf4p5TlO3APtpwxoKAI3" alt src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80"></figure>
+  </div>
+</section>
+
+<!--pnid:3yEgvpRLlRos5OWrS1lIvf--><!-- 大字标语 -->
+<section data-page-node-id="BnSi4G5dvFmTan56JQfNcH" class="band">
+  <h3 data-page-node-id="u9gXpzavqJ6KRTsbJ0BCAM" class="reveal"><!--pnid:ZPwaKTPaj21JkREBbRAmB0-->LET DESIGN BE A<br data-page-node-id="iYUTrlQT012Btp0PaZD8M6"><!--pnid:BaBmik2GiXflEbDUZJuaPH--><span data-page-node-id="RFUCJXwZUByC4z5ojTFrqk" class="g"><!--pnid:O3EE1grasBkLUcGKhoiyPZ-->LANGUAGE FOR LIFE</span></h3>
+  <p data-page-node-id="PuYJ418hwA11GyexuIrraT" class="reveal"><!--pnid:sofMeV86VnoQjOAPRjLHVj-->CREATIVITY &nbsp;·&nbsp; COLOR &nbsp;·&nbsp; MATERIAL &nbsp;·&nbsp; PATTERN &nbsp;·&nbsp; CRAFTSMANSHIP &nbsp;·&nbsp; TECHNOLOGY</p>
+</section>
+
+<!--pnid:z3x7mAcJyXNFcqIK1pOSaM--><!-- 联系 -->
+<section data-page-node-id="hCu7tUYj0Z7M1oG2wtVASS" class="contact" id="contact">
+  <div data-page-node-id="fFYq00MSGeTBLxrFShDDdp" class="mono reveal"><!--pnid:vXWhA4U4nUgna93BpyszrH-->GET IN TOUCH / 期待加入</div>
+  <h3 data-page-node-id="egxp2dMhhQ3ilcI2AvesXO" class="reveal"><!--pnid:sQ2lKUlwZdPRko5YMUaGTj-->Let's <span data-page-node-id="Ew4BFKIzvayhuiliI3AheH"><!--pnid:ZdEMMV8ipItvmY7QXyIxBR-->talk</span></h3>
+  <a data-page-node-id="02s4DTY6KTM1Wd3ryH9yIl" class="mail reveal" href="mailto:676987180@qq.com"><!--pnid:XyU4f7iVxBS2O3ozjOg7sF-->676987180@qq.com</a>
+  <div data-page-node-id="Z19whHqQzWNVAzB0ls7w81" class="socials reveal">
+    <a data-page-node-id="YscOEOSF9TfRJZ5ScNrzEL" href="#"><!--pnid:xRt5a8wKG1rMdrTvk8i50W-->Instagram ↗</a><a data-page-node-id="YzBOgCxt8kh4iDhZF8WYY0" href="#"><!--pnid:a6paDikXRSD17gLSPwXMMr-->小红书 ↗</a><a data-page-node-id="02h5W4qcCgkZ7wsVALdjtK" href="#"><!--pnid:ZG0300ncltQqb0jpoDERVw-->Behance ↗</a><a data-page-node-id="zNhzHf7mUCq9DABBSaXiVt" href="#"><!--pnid:nzmh9zzxKp9VIDfCvyf5Wn-->微信 · kever1988</a>
+  </div>
+</section>
+
+<!--pnid:KacylxKl4VDLNu3HHGOR94--><!-- 页脚三段标签 -->
+<footer data-page-node-id="awIp2dkSb934dDZiUAAusS">
+  <div data-page-node-id="9TmpASVYLSiHfJa3GbSnf9"><span data-page-node-id="kyAXcbk6dYm71qKCFBgDuE" class="sq"></span><span class="tag-label"><!--pnid:3uPnca2Nj5Qfow8xXGZnmi-->(Stylish Commute)<span>时尚通勤</span></span></div>
+  <div data-page-node-id="VFw3xHZbl0nhTgWUmj53uJ"><span data-page-node-id="1aiW1dEYaSUYMApan3u1vT" class="sq"></span><span class="tag-label"><!--pnid:mQVPak8IH4blsnDPsAHlXB-->(Lightweight Outdoor)<span>轻量户外</span></span></div>
+  <div data-page-node-id="yg0HKKVilYaEZebpKMNHan"><span data-page-node-id="3rAMd6teRj9cxtKd9ADBQR" class="sq"></span><span class="tag-label"><!--pnid:32nYUcBmQzq7JFOXnanzY4-->(Professional Cold Protection)<span>专业御寒</span></span></div>
+  <div data-page-node-id="4GODFFIUSsocyEHtZBt6Yz" class="copy"><!--pnid:OH5TJPYV0K2uXN1v5Z1eZb-->© <span data-page-node-id="ae51uSJlGke7ahw5BptXz1" id="year"><!--pnid:wcnsRfohYCKjSeefipWv4B-->2026</span><!--pnid:lS8R3QQ1W4X7ja9z5rUQFf--> CAELIX · 许友炜 | KEVER — RIDE AMONG THE EARTH</div>
+</footer>
+
+<!--pnid:NIEcqJp85WBWIdJgQI6yYP--><!-- 全屏浏览器 -->
+<div data-page-node-id="nwJwAyxSto1QdU2a0Eg0II" aria-label="作品系列大图浏览" aria-modal="true" class="viewer" id="viewer" role="dialog">
+  <div data-page-node-id="ci4CNROnt7Wv7a5F6FhxY6" class="v-top">
+    <div data-page-node-id="NPQa2jyvsC2F2ttzJGKj5M" class="v-title" id="vTitle"><!--pnid:BmYyMpQAzUSAtH0Cm2IYjc-->系列名称<small data-page-node-id="9i0l17cAXe4mgx1X1cP3d0" id="vSub"><!--pnid:RhwyeN4DbLqc33u8ItssH3-->COLLECTION</small></div>
+    <div data-page-node-id="AvdXpxHgcGRJB1uTxRw7vS" class="v-right"><div data-page-node-id="luO2dVmHvWzsZk1A6adAOf" class="v-count"><b data-page-node-id="RcAaukM1sE7eTq1BN4BW1M" id="vCur"><!--pnid:3Jyhtaf81Mwd3vKGLi16Ma-->01</b><!--pnid:qVNyo8Qgg72f8d9o6weCUs--> / <span data-page-node-id="kAjjQBU7F2SkRmFtCjH3f7" id="vTotal"><!--pnid:U8u3GaEdnNPjdAbpQVJUyd-->15</span></div><button data-page-node-id="zpVSYKubNj8WsiSSwZJzDC" aria-label="关闭" class="v-close" id="vClose"><!--pnid:11hZxISNGru0cAi4DNQi4Y-->✕</button></div>
+  </div>
+  <div data-page-node-id="byn6pDBOtHkhYIIkiYFOai" class="v-stage" id="vStage">
+    <div data-page-node-id="ulAQzTqoyIz1ag5CXGTViM" class="v-track" id="vTrack"></div>
+    <button data-page-node-id="M84freUjdE9xT1PHT6pHjN" aria-label="上一张" class="v-arrow v-prev" id="vPrev"><!--pnid:B0y53BARzTbnlqoNpNeG9M-->‹</button>
+    <button data-page-node-id="QP3hnssxq0XIGAchWmywxO" aria-label="下一张" class="v-arrow v-next" id="vNext"><!--pnid:mLbu4EV3woToM2UD8wrr8m-->›</button>
+  </div>
+  <div data-page-node-id="w61h3I5SQIoXFdVdaJmA7y" class="v-bottom"><div data-page-node-id="PbOr0EnS9JAj5aSGG7g8kP" class="v-thumbs" id="vThumbs"></div><div data-page-node-id="p9L5L3XIjWax5usYShS9Ea" class="v-hint"><!--pnid:boOpKqyX5ZkB2Iptj0ltHn-->← → 键翻页 · 拖拽 / 滚轮横向滚动 · ESC 关闭</div></div>
+</div>
+
+<script data-page-node-id="7j8VWHK7jeh0DAahQZny6N" data-pnid-children="EzIAvZdZ1DyKsVfokpiaym">
+/* ============================================================
+   ★★★ 填空配置区：所有可替换内容集中在这里 ★★★
+   ============================================================ */
+
+/* 图片池：户外服装品牌大片风格 —— 雪山/冲锋衣人物/滑雪/徒步/攀岩
+   换成你自己的作品图：把每行换成你的图片链接（Unsplash 或本地路径） */
+const POOL = [
+  /* — 服装 / 人物大片 — */
+  'photo-1551524164-687a55dd1126','photo-1517299321609-52687d1bc55a',
+  'photo-1551698618-1dfe5d97d256','photo-1523987355523-c7b5b0dd90a7',
+  'photo-1502904550040-7534597429ae','photo-1483721310020-03333e577078',
+  'photo-1538805060514-97d9cc17730c','photo-1526506118085-60ce8714f8c5',
+  'photo-1478131143081-80f7f84ca84d','photo-1551632811-561732d1e306',
+  /* — 雪线 / 山峰场景 — */
+  'photo-1464822759023-fed622ff2c3b','photo-1454496522488-7a8e488e8606',
+  'photo-1506905925346-21bda4d32df4','photo-1519681393784-d120267933ba',
+  'photo-1470770841072-f978cf4d019e','photo-1483728642387-6c3bdd6c93e5',
+  /* — 露营 / 户外生活 — */
+  'photo-1504280390367-361c6d9f38f4','photo-1533139502658-0198f920d8e8',
+  'photo-1522163182402-834f871fd851','photo-1533240332313-0db49b459ad6',
+  'photo-1469474968028-56623f02e42e','photo-1472396961693-142e6e269027',
+  'photo-1501785888041-af3ef285b470','photo-1441974231531-c6227db76b6e'
+];
+const FALLBACK='photo-1551524164-687a55dd1126';
+
+/* 15 个作品：主图 + 子链接 + 系列名。子图从 POOL 按 seed 取 15 张 */
+const WORKS = [
+  {t:'雪线之上',en:'Above The Snowline',cat:'滑雪系列 · 主线',y:'2026',seed:0},
+  {t:'破晓穿越',en:'Crossing The Dawn',cat:'轻户外 · 徒步',y:'2025',seed:2},
+  {t:'自然脉动',en:'Feel The Pulse Of Nature',cat:'机能外套 · 概念',y:'2025',seed:4},
+  {t:'轻户外',en:'Light Outdoor',cat:'城市户外 · 通勤',y:'2025',seed:6},
+  {t:'城市机能',en:'Municipal',cat:'都市户外 · 日常',y:'2024',seed:8},
+  {t:'功能主义',en:'Function',cat:'冲锋衣 · 防护',y:'2024',seed:10},
+  {t:'时尚感知',en:'Fashion Sense',cat:'运动时装 · 造型',y:'2024',seed:12},
+  {t:'轻松自在',en:'Easy',cat:'休闲户外 · 生活',y:'2024',seed:14},
+  {t:'与自然同行',en:'Walk With Nature',cat:'户外 · 可持续',y:'2023',seed:16},
+  {t:'山野召唤',en:'The Mountains Call',cat:'登山 · 探险',y:'2023',seed:18},
+  {t:'体验自然',en:'Experience Nature',cat:'轻徒步 · 探索',y:'2023',seed:20},
+  {t:'极夜反光',en:'Night Glow',cat:'夜行 · 反光',y:'2023',seed:22},
+  {t:'高山保暖',en:'Alpine',cat:'高海拔 · 保暖',y:'2022',seed:24},
+  {t:'重生',en:'Re:Earth',cat:'再生材料 · 环保',y:'2022',seed:1},
+  {t:'生活艺术',en:'Art Of Life',cat:'综合 · 品牌',y:'2022',seed:3}
+];
+const CAPS=['概念提案','灵感板','面料实验','色彩研究','立体打版','细节工艺','廓形探索','样衣调整','实地测试','车手试穿','系列造型','成衣展示','环境实拍','Campaign','最终系列'];
+const N=15; /* 每个系列的子图数量 */
+
+/* 图片URL生成 + 加载失败回退 */
+function url(id,w,q){return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=${q}`}
+function imgFallback(el){if(el.dataset.fb)return;el.dataset.fb=1;el.src=url(FALLBACK,1200,80)}
+
+/* ---------- 渲染 15 个作品卡片 ---------- */
+const grid=document.getElementById('workGrid');
+WORKS.forEach((w,i)=>{
+  const coverId=POOL[w.seed%POOL.length];
+  const el=document.createElement('article');
+  el.className='work';
+  el.innerHTML=`
+    <div class="work-cover" data-view="${i}" title="点击查看 ${N} 张系列大图">
+      <span class="idx">${String(i+1).padStart(2,'0')} / ${w.y}</span>
+      <img src="${url(coverId,900,80)}" alt="${w.t}" loading="lazy" onerror="imgFallback(this)">
+      <div class="open"><span>VIEW ${N} IMAGES</span><span class="b">查看系列 ↗</span></div>
+    </div>
+    <div class="work-body">
+      <div class="cat">${w.cat}</div>
+      <h4>${w.t}</h4>
+      <div class="en">${w.en}</div>
+      <div class="foot"><span class="n">COLLECTION ${String(i+1).padStart(2,'0')}</span><a href="#" data-view="${i}">查看子图 →</a></div>
+    </div>`;
+  grid.appendChild(el);
+});
+
+/* ---------- 全屏浏览器 ---------- */
+const viewer=document.getElementById('viewer'),vStage=document.getElementById('vStage'),
+      vTrack=document.getElementById('vTrack'),vThumbs=document.getElementById('vThumbs'),
+      vTitle=document.getElementById('vTitle'),vSub=document.getElementById('vSub'),
+      vCur=document.getElementById('vCur'),vTotal=document.getElementById('vTotal');
+let curIdx=0;
+
+function buildSlides(ci){
+  const w=WORKS[ci];
+  vTitle.textContent=w.t;vSub.textContent=`${w.en} · ${w.y} · ${N} IMAGES`;
+  vTotal.textContent=N;
+  vTrack.innerHTML='';vThumbs.innerHTML='';
+  for(let k=0;k<N;k++){
+    const id=POOL[(w.seed+k)%POOL.length];
+    const s=document.createElement('div');s.className='v-slide';
+    s.innerHTML=`<div class="no">${String(k+1).padStart(2,'0')}</div>
+      <img src="${url(id,1600,85)}" alt="${w.t} 第${k+1}张" ${k>1?'loading="lazy"':''} onerror="imgFallback(this)">
+      <div class="cap">${String(k+1).padStart(2,'0')} / ${CAPS[k%CAPS.length]}</div>`;
+    vTrack.appendChild(s);
+    const th=document.createElement('figure');th.innerHTML=`<img src="${url(id,200,70)}" alt="" onerror="imgFallback(this)">`;
+    th.addEventListener('click',()=>goTo(k));vThumbs.appendChild(th);
+  }
+  goTo(0,true);
+}
+function slideW(){return vStage.clientWidth*0.94}
+function goTo(n,instant){
+  n=Math.max(0,Math.min(N-1,n));curIdx=n;
+  vStage.scrollTo({left:n*slideW(),behavior:instant?'auto':'smooth'});
+  vCur.textContent=String(n+1).padStart(2,'0');
+  [...vThumbs.children].forEach((t,i)=>t.classList.toggle('active',i===n));
+  [...vTrack.children].forEach((t,i)=>t.classList.toggle('active',i===n));
+  const a=vThumbs.children[n];if(a)a.scrollIntoView({behavior:instant?'auto':'smooth',block:'nearest',inline:'center'});
+}
+function openViewer(ci){buildSlides(ci);viewer.classList.add('open');document.body.classList.add('viewing')}
+function closeViewer(){viewer.classList.remove('open');document.body.classList.remove('viewing')}
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-view]');if(t){e.preventDefault();openViewer(+t.dataset.view)}});
+document.getElementById('vClose').addEventListener('click',closeViewer);
+document.getElementById('vPrev').addEventListener('click',()=>goTo(curIdx-1));
+document.getElementById('vNext').addEventListener('click',()=>goTo(curIdx+1));
+viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer()});
+document.addEventListener('keydown',e=>{
+  if(!viewer.classList.contains('open'))return;
+  if(e.key==='Escape')closeViewer();
+  if(e.key==='ArrowRight'){e.preventDefault();goTo(curIdx+1)}
+  if(e.key==='ArrowLeft'){e.preventDefault();goTo(curIdx-1)}
+});
+let drag=false,sx=0,ss=0;
+vStage.addEventListener('mousedown',e=>{if(e.target.closest('.v-arrow'))return;drag=true;sx=e.pageX;ss=vStage.scrollLeft;vStage.style.cursor='grabbing';e.preventDefault()});
+window.addEventListener('mouseup',()=>{drag=false;vStage.style.cursor=''});
+window.addEventListener('mousemove',e=>{if(drag)vStage.scrollLeft=ss-(e.pageX-sx)});
+vStage.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){vStage.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+let st;vStage.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const n=Math.round(vStage.scrollLeft/slideW());if(n!==curIdx&&n>=0&&n<N){
+  curIdx=n;vCur.textContent=String(n+1).padStart(2,'0');
+  [...vThumbs.children].forEach((t,i)=>t.classList.toggle('active',i===n));
+  [...vTrack.children].forEach((t,i)=>t.classList.toggle('active',i===n));
+}},90)},{passive:true});
+window.addEventListener('resize',()=>{if(viewer.classList.contains('open'))goTo(curIdx,true)});
+
+/* ---------- 基础交互 ---------- */
+function tick(){const d=new Date();document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+tick();setInterval(tick,20000);document.getElementById('year').textContent=new Date().getFullYear();
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('solid',window.scrollY>window.innerHeight*0.82);const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%'},{passive:true});
+const io=new IntersectionObserver((entries)=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');
+  en.target.querySelectorAll?.('[data-count]')?.forEach(n=>{if(n.dataset.done)return;n.dataset.done=1;const target=+n.dataset.count;let c=0;const step=Math.ceil(target/26);const t=setInterval(()=>{c+=step;if(c>=target){c=target;clearInterval(t);n.textContent=c+(n.dataset.suffix||'')}else n.textContent=c},28)});
+  en.target.querySelectorAll?.('.fill')?.forEach(f=>{if(f.dataset.done)return;f.dataset.done=1;f.style.width=f.dataset.w+'%'});
+  io.unobserve(en.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal,.work').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
